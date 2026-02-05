@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+    Name: <br>
+    <input type="text" id="name"><br><br>
+
+    Email: <br>
+    <input type="text" id="email"><br><br>
+
+    Password: <br>
+    <input type="password" id="password"><br><br>
+
+    <span id="error" style="color:red;"></span><br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+<script>
+    function validateForm() {
+        var name = document.getElementById("name").value;
+        var email = document.getElementById("email").value;
+        var password = document.getElementById("password").value;
+        var error = document.getElementById("error");
+
+        error.innerHTML = "";
+
+        if (name == "") {
+            error.innerHTML = "Name is required";
+            return false;
+        }
+
+        if (email == "") {
+            error.innerHTML = "Email is required";
+            return false;
+        }
+
+        if (password == "") {
+            error.innerHTML = "Password is required";
+            return false;
+        }
+
+        alert("Form submitted successfully");
+        return true;
+    }
+</script>
+
+</body>
+</html>
